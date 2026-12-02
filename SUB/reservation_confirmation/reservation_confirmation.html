@@ -3,122 +3,75 @@
 <html lang="ko">
 
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
   <title>군포철쭉축제 - 예약 확인 및 취소</title>
 
-  <!-- Noto Sans KR -->
-
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
-
-  <!-- CSS -->
 
   <link rel="stylesheet"
         href="CSS/reservation_confirmation.css">
 
-  <!-- Lucide 아이콘 -->
-
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- JavaScript -->
 
   <script src="JS/reservation_confirmation.js"
           defer></script>
-
 </head>
 
 <body>
 
   <div class="container">
 
-    <!-- ========================================
-         HEADER
-    ========================================= -->
+    <!-- 헤더 -->
 
     <header class="header">
 
-      <!-- 중앙 로고 -->
-
-      <a href="../../Index/index.html"
-         class="logo">
-
+      <a href="../../Index/index.html" class="logo">
         <img src="../../Index/IMG/LOGO.png"
              alt="군포철쭉축제 로고">
-
       </a>
-
-
-      <!-- 홈 버튼 -->
 
       <a href="../../Index/index.html"
          class="home-btn"
          aria-label="홈으로 이동">
-
         <i data-lucide="house"></i>
-
       </a>
 
     </header>
 
-
-    <!-- ========================================
-         MAIN
-    ========================================= -->
+    <!-- 예약 확인 영역 -->
 
     <main class="confirmation-section">
-
-
-      <!-- 예약 정보 확인 중 -->
 
       <p class="loading-message"
          id="loadingMessage"
          role="status">
-
         예약 정보를 확인하고 있어요.
-
       </p>
 
-
-      <!-- ========================================
-           SECTION 01 : 예약 정보
-      ========================================= -->
+      <!-- 정상 예약 정보 -->
 
       <section class="reservation-content"
                id="reservationContent"
                hidden>
 
-
-        <!-- 예약 확인 안내 -->
-
         <div class="confirmation-title">
-
           <i data-lucide="circle-check"></i>
-
           <h1>예약이 확인되었습니다.</h1>
-
         </div>
 
-
-        <!-- 예약 정보 카드 -->
-
         <div class="reservation-card">
-
 
           <!-- 예약 주차장 -->
 
           <div class="information-group">
 
             <div class="information-label">
-
               <i data-lucide="map-pin"></i>
-
               <span>예약 주차장</span>
-
             </div>
 
             <strong class="parking-name"
@@ -129,22 +82,15 @@
 
           </div>
 
-
-          <!-- 구분선 -->
-
           <div class="card-divider"></div>
-
 
           <!-- 예약 자리 -->
 
           <div class="information-group">
 
             <div class="information-label">
-
               <i data-lucide="car-front"></i>
-
               <span>자리</span>
-
             </div>
 
             <strong class="seat-number"
@@ -153,7 +99,6 @@
           </div>
 
         </div>
-
 
         <!-- 예약 취소 버튼 -->
 
@@ -164,7 +109,6 @@
                   id="cancelBtn">
 
             <i data-lucide="calendar-x"></i>
-
             <span>예약 취소하기</span>
 
           </button>
@@ -173,44 +117,30 @@
 
       </section>
 
-
-      <!-- ========================================
-           SECTION 02 : 예약 정보가 없는 경우
-      ========================================= -->
+      <!-- 예약 정보가 없을 경우 -->
 
       <section class="empty-section"
                id="emptySection"
                hidden>
 
         <div class="empty-icon">
-
           <i data-lucide="circle-alert"></i>
-
         </div>
 
         <h1 id="emptyTitle">
-
           예약 정보가 없습니다.
-
         </h1>
 
         <p id="emptyDescription">
-
           예약자 정보를 다시 확인해 주세요.
-
         </p>
 
         <a href="../User/user.html?mode=verify"
            class="retry-btn">
-
           예약 정보 다시 확인하기
-
         </a>
 
       </section>
-
-
-      <!-- 오류 메시지 -->
 
       <p class="error-message"
          id="errorMessage"
@@ -219,10 +149,7 @@
 
     </main>
 
-
-    <!-- ========================================
-         FOOTER : 축제 이미지
-    ========================================= -->
+    <!-- 하단 축제 이미지 -->
 
     <footer class="festival-section"
             id="festivalSection"
@@ -237,10 +164,7 @@
 
   </div>
 
-
-  <!-- ========================================
-       예약 취소 확인 팝업
-  ========================================= -->
+  <!-- 예약 취소 확인 팝업 -->
 
   <dialog class="cancel-modal"
           id="cancelModal"
@@ -248,22 +172,16 @@
           aria-describedby="modalDescription">
 
     <div class="modal-icon">
-
       <i data-lucide="circle-alert"></i>
-
     </div>
 
     <h2 id="modalTitle">
-
       예약을 취소하시겠어요?
-
     </h2>
 
     <p id="modalDescription">
-
       예약을 취소하면 기존에 예약한<br>
       주차 자리가 해제됩니다.
-
     </p>
 
     <div class="modal-buttons">
@@ -272,17 +190,13 @@
               class="keep-btn"
               id="keepBtn"
               autofocus>
-
         예약 유지
-
       </button>
 
       <button type="button"
               class="confirm-cancel-btn"
               id="confirmCancelBtn">
-
         예약 취소
-
       </button>
 
     </div>
