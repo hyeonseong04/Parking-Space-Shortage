@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>군포철쭉축제 - 예약 완료</title>
+
+  <!-- Noto Sans KR -->
+
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="CSS/reservation_fi.css">
+
+  <!-- Lucide 아이콘 -->
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- JavaScript -->
+
+  <script src="JS/reservation_fi.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+      <!-- 중앙 로고 -->
+
+      <a href="../../Index/index.html"
+         class="logo">
+
+        <img src="../../Index/IMG/LOGO.png"
+             alt="군포철쭉축제 로고">
+
+      </a>
+
+
+      <!-- 홈 버튼 -->
+
+      <a href="../../Index/index.html"
+         class="home-btn"
+         aria-label="홈으로 이동">
+
+        <i data-lucide="house"></i>
+
+      </a>
+
+    </header>
+
+
+    <!-- ========================================
+         MAIN
+    ========================================= -->
+
+    <main class="complete-section">
+
+
+      <!-- 예약 완료 이미지 -->
+
+      <div class="complete-image-frame"
+           id="completeImageFrame"
+           hidden>
+
+        <img src="../../Index/IMG/parking_fi.png"
+             class="complete-image"
+             id="completeImage"
+             alt="주차 예약이 완료되었습니다!">
+
+      </div>
+
+
+      <!-- 이미지 오류 시 대체 메시지 -->
+
+      <div class="image-fallback"
+           id="imageFallback"
+           hidden>
+
+        <i data-lucide="circle-check"></i>
+
+        <h1>예약이 완료되었습니다!</h1>
+
+      </div>
+
+
+      <!-- 예약 완료 안내 문구 -->
+
+      <div class="complete-text"
+           aria-live="polite">
+
+        <h1 id="completeTitle">
+
+          예약 정보를 확인하고 있어요.
+
+        </h1>
+
+        <p id="completeDescription">
+
+          저장된 예약 정보를 확인합니다.
+
+        </p>
+
+      </div>
+
+
+      <!-- 예약 확인 버튼 -->
+
+      <div class="button-section">
+
+        <a href="../../Index/index.html"
+           class="reservation-check-btn"
+           id="reservationCheckBtn">
+
+          <i data-lucide="calendar-check"></i>
+
+          <span id="buttonText">홈으로 이동</span>
+
+        </a>
+
+      </div>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER : 하단 배경 장식
+    ========================================= -->
+
+    <footer class="footer-decoration"
+            aria-hidden="true">
+
+      <div class="wave wave-pink"></div>
+
+      <div class="wave wave-orange"></div>
+
+      <span class="petal petal-1"></span>
+
+      <span class="petal petal-2"></span>
+
+      <span class="petal petal-3"></span>
+
+      <span class="petal petal-4"></span>
+
+      <span class="petal petal-5"></span>
+
+    </footer>
+
+  </div>
+
+</body>
+
+</html>
