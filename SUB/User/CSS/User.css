@@ -1,0 +1,464 @@
+
+/* ========================================
+   01. COLOR PALETTE
+======================================== */
+
+:root {
+  --primary: #F24B8A;
+  --secondary: #F58FB1;
+  --accent: #F6B06A;
+  --background: #F7E3E5;
+  --ivory: #FFF8F1;
+  --warm: #B7A6A6;
+  --rose: #7A4F5A;
+  --white: #FFFFFF;
+}
+
+
+/* ========================================
+   02. RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+
+  background-color: var(--white);
+
+  color: var(--rose);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ========================================
+   03. CONTAINER
+   최대 가로 너비 500px
+======================================== */
+
+.container {
+  width: 100%;
+  max-width: 500px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+
+  background: linear-gradient(
+    180deg,
+    var(--background) 0%,
+    var(--ivory) 100%
+  );
+}
+
+
+/* ========================================
+   04. HEADER
+======================================== */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(72px, 20vw, 100px);
+
+  padding: 0 24px;
+
+  background-color: var(--ivory);
+
+  border-bottom: 2px solid var(--secondary);
+}
+
+
+/* ========================================
+   중앙 로고
+======================================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 140px;
+  height: 80%;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   홈 버튼
+======================================== */
+
+.home-btn {
+  position: absolute;
+
+  top: 50%;
+  right: 20px;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  color: var(--rose);
+
+  cursor: pointer;
+}
+
+
+/* 홈 아이콘 */
+
+.home-btn svg {
+  width: 27px;
+  height: 27px;
+
+  stroke-width: 1.8;
+}
+
+
+/* 홈 버튼 키보드 접근성 */
+
+.home-btn:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   05. 사용자 정보 입력 영역
+======================================== */
+
+.user-section {
+  width: 100%;
+
+  padding: 32px 24px 60px;
+}
+
+
+/* 사용자 아이콘 */
+
+.user-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: 24px;
+
+  background-color: var(--secondary);
+
+  border-radius: 16px;
+}
+
+.user-icon svg {
+  width: 34px;
+  height: 34px;
+
+  color: var(--rose);
+
+  stroke-width: 1.8;
+}
+
+
+/* ========================================
+   06. 제목 및 설명
+======================================== */
+
+.title-area {
+  margin-bottom: 36px;
+}
+
+
+/* 메인 타이틀 */
+
+.title-area h1 {
+  font-size: 28px;
+  font-weight: 700;
+
+  line-height: 1.5;
+  letter-spacing: -1px;
+
+  color: var(--rose);
+
+  word-break: keep-all;
+}
+
+
+/* 설명 문구 */
+
+.description {
+  margin-top: 10px;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: var(--rose);
+
+  word-break: keep-all;
+}
+
+
+/* 추가 안내 문구 */
+
+.notice {
+  margin-top: 6px;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: var(--rose);
+
+  word-break: keep-all;
+}
+
+
+/* ========================================
+   07. 사용자 정보 입력 폼
+======================================== */
+
+#userForm {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  gap: 24px;
+}
+
+
+/* 입력 항목 */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+/* 입력 항목 제목 */
+
+.input-group label {
+  font-size: 16px;
+  font-weight: 600;
+
+  color: var(--rose);
+}
+
+
+/* 입력창 */
+
+.input-group input {
+  width: 100%;
+  height: 56px;
+
+  padding: 0 16px;
+
+  background-color: var(--ivory);
+
+  border: 1px solid var(--warm);
+  border-radius: 10px;
+
+  outline: none;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  color: var(--rose);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* 입력창 안내 문구 */
+
+.input-group input::placeholder {
+  color: var(--rose);
+  opacity: 0.7;
+}
+
+
+/* 입력창 선택 상태 */
+
+.input-group input:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(242, 75, 138, 0.12);
+}
+
+
+/* 잘못된 정보 입력 */
+
+.input-group input.input-error {
+  border-color: #C62828;
+}
+
+
+/* ========================================
+   08. 오류 안내 메시지
+======================================== */
+
+.error-message {
+  padding: 12px 14px;
+
+  background-color: #FFE1E7;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  color: #B42335;
+}
+
+
+/* ========================================
+   09. 확인 버튼
+======================================== */
+
+.confirm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 60px;
+
+  margin-top: 12px;
+
+  background-color: var(--primary);
+
+  border: none;
+  border-radius: 12px;
+
+  color: var(--white);
+
+  font-size: 20px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* 마우스 효과 */
+
+@media (hover: hover) {
+
+  .confirm-btn:hover {
+    background-color: #D93676;
+  }
+
+}
+
+
+/* 클릭 효과 */
+
+.confirm-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* 키보드 접근성 */
+
+.confirm-btn:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   10. 작은 모바일 화면 대응
+======================================== */
+
+@media screen and (max-width: 380px) {
+
+  .logo {
+    width: 110px;
+  }
+
+  .user-section {
+    padding: 28px 20px 48px;
+  }
+
+  .title-area h1 {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .notice {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   11. 애니메이션 최소화 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .confirm-btn,
+  .input-group input {
+    transition: none;
+  }
+
+}

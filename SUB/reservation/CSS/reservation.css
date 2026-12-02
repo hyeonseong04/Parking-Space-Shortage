@@ -1,0 +1,1079 @@
+
+/* ========================================
+   01. COLOR PALETTE
+======================================== */
+
+:root {
+  --primary: #F24B8A;
+  --secondary: #F58FB1;
+  --accent: #F6B06A;
+  --background: #F7E3E5;
+  --ivory: #FFF8F1;
+  --warm: #B7A6A6;
+  --rose: #7A4F5A;
+  --white: #FFFFFF;
+
+  /* 만차 및 오류 표시용 */
+
+  --danger: #C62828;
+}
+
+
+/* ========================================
+   02. RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: var(--white);
+  color: var(--rose);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   03. CONTAINER
+======================================== */
+
+.container {
+  width: 100%;
+  max-width: 500px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+
+  background: linear-gradient(
+    180deg,
+    var(--background),
+    var(--ivory)
+  );
+}
+
+main {
+  padding-bottom: 130px;
+}
+
+section {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+
+/* ========================================
+   04. HEADER
+======================================== */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(72px, 20vw, 100px);
+
+  padding: 0 24px;
+
+  background-color: var(--ivory);
+
+  border-bottom: 2px solid var(--secondary);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 140px;
+  height: 80%;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.back-btn,
+.home-btn {
+  position: absolute;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  color: var(--rose);
+}
+
+.back-btn {
+  left: 20px;
+}
+
+.home-btn {
+  right: 20px;
+}
+
+.back-btn svg,
+.home-btn svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.8;
+}
+
+
+/* ========================================
+   05. TITLE
+======================================== */
+
+.title-section {
+  padding-top: 28px;
+  padding-bottom: 32px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 100%,
+      var(--accent),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+
+  text-align: center;
+  color: var(--white);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+}
+
+.title-row h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.title-row svg {
+  width: 30px;
+  height: 30px;
+}
+
+.title-section p {
+  margin-top: 10px;
+
+  font-size: 15px;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   06. PARKING MAP
+======================================== */
+
+.map-section {
+  padding-top: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.demo-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.map-frame {
+  position: relative;
+
+  width: 100%;
+
+  background-color: var(--ivory);
+
+  border: 4px solid var(--white);
+  border-radius: 18px;
+
+  box-shadow:
+    0 6px 20px rgba(122, 79, 90, 0.12);
+
+  overflow: hidden;
+}
+
+
+/* 기본 지도 이미지 */
+
+.map-image {
+  width: 100%;
+  height: auto;
+}
+
+
+/* 주차장 버튼 배치 영역 */
+
+.map-markers {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+/* 주차장 위치 버튼 */
+
+.map-pin {
+  position: absolute;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 2px solid var(--white);
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  color: var(--white);
+
+  box-shadow:
+    0 2px 6px rgba(122, 79, 90, 0.3);
+
+  pointer-events: auto;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  z-index: 1;
+}
+
+
+/* 공영주차장 */
+
+.map-pin.public {
+  background-color: var(--primary);
+}
+
+
+/* 임시주차장 */
+
+.map-pin.temporary {
+  background-color: var(--accent);
+  color: #603A26;
+}
+
+
+/* 선택한 주차장 확대 효과 */
+
+.map-pin.active {
+  transform: translate(-50%, -50%) scale(1.3);
+
+  border: 3px solid var(--white);
+
+  box-shadow:
+    0 0 0 4px rgba(242, 75, 138, 0.35),
+    0 5px 12px rgba(122, 79, 90, 0.45);
+
+  z-index: 10;
+}
+
+
+/* 지도 범례 */
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+
+  margin-top: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+}
+
+.public-dot {
+  background-color: var(--primary);
+}
+
+.temporary-dot {
+  background-color: var(--accent);
+}
+
+
+/* ========================================
+   07. PARKING LIST
+======================================== */
+
+.parking-section {
+  padding-top: 32px;
+}
+
+.section-description {
+  margin-top: 8px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: var(--rose);
+}
+
+.parking-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  max-height: 260px;
+
+  margin-top: 16px;
+  padding: 4px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) transparent;
+}
+
+.parking-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 68px;
+
+  padding: 12px;
+
+  background-color: var(--ivory);
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  color: var(--rose);
+  text-align: left;
+
+  flex-shrink: 0;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.parking-item.active {
+  background-color: #FCE9EE;
+
+  border-color: var(--primary);
+}
+
+.parking-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: var(--white);
+
+  flex-shrink: 0;
+}
+
+.parking-number.public {
+  background-color: var(--primary);
+}
+
+.parking-number.temporary {
+  background-color: var(--accent);
+  color: #603A26;
+}
+
+.parking-item-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.parking-item-name {
+  font-size: 15px;
+  font-weight: 700;
+
+  word-break: keep-all;
+}
+
+.parking-item-type {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.parking-item-available {
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.parking-item-available.full {
+  color: var(--danger);
+}
+
+
+/* ========================================
+   08. PARKING INFORMATION
+======================================== */
+
+.information-section {
+  padding-top: 28px;
+}
+
+.information-card {
+  padding: 22px;
+
+  background-color: var(--ivory);
+
+  border: 1px solid #E9D0D4;
+  border-radius: 20px;
+
+  box-shadow:
+    0 5px 16px rgba(122, 79, 90, 0.08);
+}
+
+.information-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.parking-type {
+  padding: 6px 12px;
+
+  background-color: var(--background);
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.congestion-status {
+  padding: 6px 12px;
+
+  background-color: var(--background);
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.congestion-status.normal {
+  background-color: #FFE8D0;
+  color: #825027;
+}
+
+.congestion-status.busy {
+  background-color: #FFD4E1;
+  color: #A82E56;
+}
+
+.congestion-status.full {
+  background-color: #FFE0E0;
+  color: var(--danger);
+}
+
+.parking-name {
+  margin-top: 18px;
+
+  font-size: 24px;
+  font-weight: 800;
+
+  word-break: keep-all;
+}
+
+
+/* 빈자리 및 혼잡도 */
+
+.parking-statistics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
+
+  margin-top: 20px;
+  padding-top: 20px;
+
+  border-top: 1px solid #E6CFD3;
+}
+
+.statistic-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.statistic-item + .statistic-item {
+  padding-left: 16px;
+
+  border-left: 1px solid #E6CFD3;
+}
+
+.statistic-label {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 13px;
+}
+
+.statistic-label svg {
+  width: 20px;
+  height: 20px;
+
+  color: var(--primary);
+}
+
+.available-value {
+  display: flex;
+  align-items: baseline;
+
+  gap: 4px;
+
+  white-space: nowrap;
+}
+
+.available-value strong {
+  font-size: 34px;
+  font-weight: 800;
+
+  color: var(--primary);
+}
+
+.available-value span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.congestion-value {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.congestion-value.full {
+  color: var(--danger);
+}
+
+
+/* 혼잡도 그래프 */
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+
+  margin-top: 20px;
+
+  background-color: var(--background);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+
+  background-color: var(--secondary);
+
+  border-radius: 20px;
+
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.parking-notice {
+  margin-top: 14px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+
+.parking-notice.full {
+  color: var(--danger);
+}
+
+
+/* ========================================
+   09. PARKING SEATS
+======================================== */
+
+.seat-section {
+  padding-top: 32px;
+}
+
+.seat-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-top: 18px;
+  margin-bottom: 12px;
+}
+
+.seat-color {
+  width: 14px;
+  height: 14px;
+
+  border: 1px solid #D7BFC3;
+  border-radius: 4px;
+}
+
+.available-color {
+  background-color: var(--ivory);
+}
+
+.occupied-color {
+  background-color: var(--warm);
+}
+
+.selected-color {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+
+/* 주차 자리 그리드 */
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  gap: 8px;
+
+  max-height: 320px;
+
+  padding: 14px;
+
+  background-color: var(--white);
+
+  border: 1px solid #E6CFD3;
+  border-radius: 16px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) transparent;
+}
+
+
+/* 주차 자리 버튼 */
+
+.seat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  min-width: 0;
+  min-height: 62px;
+
+  padding: 8px 2px;
+
+  background-color: var(--ivory);
+
+  border: 1px solid #D7BFC3;
+  border-radius: 8px;
+
+  color: var(--rose);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.seat-btn svg {
+  width: 23px;
+  height: 23px;
+
+  stroke-width: 1.8;
+}
+
+
+/* 선택한 주차 자리 */
+
+.seat-btn.active {
+  background-color: var(--primary);
+
+  border-color: var(--primary);
+
+  color: var(--white);
+}
+
+
+/* 예약 불가능한 자리 */
+
+.seat-btn:disabled {
+  background-color: var(--warm);
+
+  border-color: var(--warm);
+
+  color: var(--white);
+}
+
+
+/* 만차 안내 */
+
+.full-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 30px 16px;
+
+  background-color: var(--ivory);
+
+  border: 1px solid #EDC3C3;
+  border-radius: 14px;
+
+  color: var(--danger);
+
+  text-align: center;
+}
+
+.full-message svg {
+  width: 34px;
+  height: 34px;
+}
+
+.full-message p {
+  font-size: 14px;
+  color: var(--rose);
+}
+
+
+/* ========================================
+   10. SELECTED RESERVATION SUMMARY
+======================================== */
+
+.summary-section {
+  padding-top: 24px;
+}
+
+.summary-card {
+  padding: 20px;
+
+  background-color: var(--ivory);
+
+  border: 1px solid var(--secondary);
+  border-radius: 14px;
+}
+
+.summary-card h3 {
+  margin-bottom: 16px;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  font-size: 14px;
+}
+
+.summary-row + .summary-row {
+  margin-top: 12px;
+}
+
+.summary-row strong {
+  color: var(--rose);
+  text-align: right;
+}
+
+
+/* ========================================
+   11. ERROR MESSAGE
+======================================== */
+
+.error-message {
+  margin: 20px 20px 0;
+  padding: 14px;
+
+  background-color: #FFE0E0;
+
+  border-radius: 10px;
+
+  color: var(--danger);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   12. RESERVATION BUTTON
+======================================== */
+
+.reservation-footer {
+  position: fixed;
+
+  left: 50%;
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 500px;
+
+  padding:
+    18px
+    20px
+    calc(18px + env(safe-area-inset-bottom));
+
+  background-color: var(--ivory);
+
+  border-top: 1px solid #E8D1D4;
+
+  box-shadow:
+    0 -5px 20px rgba(122, 79, 90, 0.1);
+
+  z-index: 100;
+}
+
+.reservation-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 64px;
+
+  padding: 15px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    #D92F70
+  );
+
+  border: none;
+  border-radius: 14px;
+
+  color: var(--white);
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.reservation-btn svg {
+  width: 25px;
+  height: 25px;
+}
+
+.reservation-btn:disabled {
+  background: var(--warm);
+}
+
+.reservation-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+
+/* ========================================
+   13. MOBILE
+======================================== */
+
+@media screen and (max-width: 380px) {
+
+  .logo {
+    width: 110px;
+  }
+
+  section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .title-row h1 {
+    font-size: 26px;
+  }
+
+  .title-section p {
+    font-size: 13px;
+  }
+
+  .map-pin {
+    width: 24px;
+    height: 24px;
+
+    font-size: 10px;
+  }
+
+  .parking-item {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .parking-item-name {
+    font-size: 13px;
+  }
+
+  .information-card {
+    padding: 18px;
+  }
+
+  .parking-name {
+    font-size: 21px;
+  }
+
+  .available-value strong,
+  .congestion-value {
+    font-size: 28px;
+  }
+
+  .seat-grid {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .seat-btn {
+    min-height: 56px;
+  }
+
+  .reservation-btn {
+    min-height: 58px;
+    font-size: 19px;
+  }
+
+}
+
+
+/* 애니메이션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    transition: none !important;
+  }
+
+}

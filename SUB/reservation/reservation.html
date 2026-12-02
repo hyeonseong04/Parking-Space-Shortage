@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>군포철쭉축제 - 주차장 예약</title>
+
+  <!-- Noto Sans KR -->
+
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="CSS/reservation.css">
+
+  <!-- Lucide -->
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- JavaScript -->
+
+  <script src="JS/reservation.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+      <a href="../User/user.html?mode=reserve"
+         class="back-btn"
+         aria-label="뒤로가기">
+
+        <i data-lucide="arrow-left"></i>
+
+      </a>
+
+      <a href="../../Index/index.html" class="logo">
+
+        <img src="../../Index/IMG/LOGO.png"
+             alt="군포철쭉축제 로고">
+
+      </a>
+
+      <a href="../../Index/index.html"
+         class="home-btn"
+         aria-label="홈으로 이동">
+
+        <i data-lucide="house"></i>
+
+      </a>
+
+    </header>
+
+
+    <main>
+
+      <!-- SECTION 01 : 타이틀 -->
+
+      <section class="title-section">
+
+        <div class="title-row">
+
+          <i data-lucide="calendar-check"></i>
+
+          <h1>주차장 예약</h1>
+
+        </div>
+
+        <p>이용하실 주차장을 선택해 주세요.</p>
+
+      </section>
+
+
+      <!-- SECTION 02 : 주차장 지도 -->
+
+      <section class="map-section">
+
+        <div class="section-heading">
+
+          <h2>주차장 위치</h2>
+
+          <span class="demo-label">시연용 정보</span>
+
+        </div>
+
+        <div class="map-frame" id="mapFrame">
+
+          <!-- 기본 지도 이미지 -->
+
+          <img src="../../Index/IMG/parking_map.png"
+               class="map-image"
+               id="parkingMap"
+               alt="군포철쭉축제 주차장 위치 안내">
+
+          <!-- 주차장 선택 버튼 자동 생성 -->
+
+          <div class="map-markers"
+               id="mapMarkers"></div>
+
+        </div>
+
+
+        <!-- 지도 범례 -->
+
+        <div class="map-legend">
+
+          <div class="legend-item">
+
+            <span class="legend-dot public-dot"></span>
+
+            공영주차장
+
+          </div>
+
+          <div class="legend-item">
+
+            <span class="legend-dot temporary-dot"></span>
+
+            임시주차장
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 03 : 주차장 목록 -->
+
+      <section class="parking-section">
+
+        <h2>주차장 선택</h2>
+
+        <p class="section-description">
+
+          지도 또는 목록에서 주차장을 선택하세요.
+
+        </p>
+
+        <div class="parking-list"
+             id="parkingList"></div>
+
+      </section>
+
+
+      <!-- SECTION 04 : 선택한 주차장 정보 -->
+
+      <section class="information-section">
+
+        <div class="information-card">
+
+          <div class="information-header">
+
+            <span class="parking-type"
+                  id="parkingType">공영주차장</span>
+
+            <span class="congestion-status"
+                  id="congestionStatus">여유</span>
+
+          </div>
+
+
+          <h2 class="parking-name"
+              id="parkingName">
+
+            산본로데오 공영주차장
+
+          </h2>
+
+
+          <div class="parking-statistics">
+
+            <!-- 빈자리 -->
+
+            <div class="statistic-item">
+
+              <div class="statistic-label">
+
+                <i data-lucide="car-front"></i>
+
+                빈자리
+
+              </div>
+
+              <div class="available-value">
+
+                <strong id="availableCount">78</strong>
+
+                <span id="totalCount">/ 100</span>
+
+              </div>
+
+            </div>
+
+
+            <!-- 혼잡도 -->
+
+            <div class="statistic-item">
+
+              <div class="statistic-label">
+
+                <i data-lucide="chart-no-axes-column"></i>
+
+                혼잡도
+
+              </div>
+
+              <strong class="congestion-value"
+                      id="congestionValue">
+
+                22%
+
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- 혼잡도 그래프 -->
+
+          <div class="progress-track"
+               id="congestionTrack"
+               role="progressbar"
+               aria-label="주차장 혼잡도"
+               aria-valuemin="0"
+               aria-valuemax="100"
+               aria-valuenow="0">
+
+            <div class="progress-bar"
+                 id="congestionBar"></div>
+
+          </div>
+
+
+          <p class="parking-notice"
+             id="parkingNotice"
+             aria-live="polite">
+
+            예약 가능한 주차 자리가 있습니다.
+
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 05 : 주차 자리 선택 -->
+
+      <section class="seat-section">
+
+        <h2>주차 자리 선택</h2>
+
+        <p class="section-description">
+
+          예약 가능한 빈자리를 선택해 주세요.
+
+        </p>
+
+
+        <!-- 자리 범례 -->
+
+        <div class="seat-legend">
+
+          <div class="legend-item">
+
+            <span class="seat-color available-color"></span>
+
+            빈자리
+
+          </div>
+
+          <div class="legend-item">
+
+            <span class="seat-color occupied-color"></span>
+
+            예약 불가
+
+          </div>
+
+          <div class="legend-item">
+
+            <span class="seat-color selected-color"></span>
+
+            선택
+
+          </div>
+
+        </div>
+
+
+        <!-- 자리 버튼 자동 생성 -->
+
+        <div class="seat-grid"
+             id="seatGrid"></div>
+
+
+        <!-- 만차 안내 -->
+
+        <div class="full-message"
+             id="fullMessage"
+             hidden>
+
+          <i data-lucide="circle-alert"></i>
+
+          <strong>현재 만차 상태입니다.</strong>
+
+          <p>다른 주차장을 선택해 주세요.</p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 06 : 선택한 예약 정보 -->
+
+      <section class="summary-section"
+               id="summarySection"
+               hidden>
+
+        <div class="summary-card">
+
+          <h3>선택한 예약 정보</h3>
+
+          <div class="summary-row">
+
+            <span>주차장</span>
+
+            <strong id="summaryParking"></strong>
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>주차 자리</span>
+
+            <strong id="summarySeat"></strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- 오류 안내 -->
+
+      <p class="error-message"
+         id="errorMessage"
+         role="alert"
+         hidden></p>
+
+    </main>
+
+
+    <!-- SECTION 07 : 하단 예약 버튼 -->
+
+    <footer class="reservation-footer">
+
+      <button type="button"
+              class="reservation-btn"
+              id="reservationBtn"
+              disabled>
+
+        <i data-lucide="calendar-check"></i>
+
+        <span id="reservationBtnText">
+
+          예약하기
+
+        </span>
+
+      </button>
+
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

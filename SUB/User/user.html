@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>군포철쭉축제 - 사용자 정보 입력</title>
+
+  <!-- Noto Sans KR -->
+
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="CSS/User.css">
+
+  <!-- Lucide 아이콘 -->
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- JavaScript -->
+
+  <script src="JS/User.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+
+      <!-- 중앙 로고 -->
+
+      <a href="../../Index/index.html"
+         class="logo">
+
+        <img src="../../Index/IMG/LOGO.png"
+             alt="군포철쭉축제 로고">
+
+      </a>
+
+
+      <!-- 홈 버튼 -->
+
+      <a href="../../Index/index.html"
+         class="home-btn"
+         aria-label="홈으로 이동">
+
+        <i data-lucide="house"></i>
+
+      </a>
+
+    </header>
+
+
+    <!-- ========================================
+         사용자 정보 입력
+    ========================================= -->
+
+    <main class="user-section">
+
+
+      <!-- 사용자 아이콘 -->
+
+      <div class="user-icon">
+
+        <i data-lucide="user-round"></i>
+
+      </div>
+
+
+      <!-- 제목 및 설명 -->
+
+      <div class="title-area">
+
+        <h1 id="pageTitle">
+
+          정보를 입력해 주세요.
+
+        </h1>
+
+        <p class="description"
+           id="pageDescription">
+
+          주차장 예약을 위해 사용자 정보가 필요해요.
+
+        </p>
+
+        <p class="notice"
+           id="pageNotice">
+
+          예약 확인 시 동일한 정보를 입력해 주세요.
+
+        </p>
+
+      </div>
+
+
+      <!-- ========================================
+           사용자 정보 입력 폼
+      ========================================= -->
+
+      <form id="userForm" novalidate>
+
+
+        <!-- 이름 -->
+
+        <div class="input-group">
+
+          <label for="userName">
+
+            이름
+
+          </label>
+
+          <input type="text"
+                 id="userName"
+                 name="userName"
+                 placeholder="이름을 입력해 주세요."
+                 autocomplete="name"
+                 maxlength="30"
+                 required>
+
+        </div>
+
+
+        <!-- 전화번호 -->
+
+        <div class="input-group">
+
+          <label for="userPhone">
+
+            전화번호
+
+          </label>
+
+          <input type="tel"
+                 id="userPhone"
+                 name="userPhone"
+                 placeholder="010-0000-0000"
+                 autocomplete="tel"
+                 inputmode="numeric"
+                 maxlength="13"
+                 required>
+
+        </div>
+
+
+        <!-- 오류 안내 메시지 -->
+
+        <p class="error-message"
+           id="errorMessage"
+           role="alert"
+           hidden>
+
+        </p>
+
+
+        <!-- 확인 버튼 -->
+
+        <button type="submit"
+                class="confirm-btn"
+                id="confirmBtn">
+
+          확인
+
+        </button>
+
+
+      </form>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>
